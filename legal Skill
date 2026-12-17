@@ -1,0 +1,106 @@
+---
+name: legal-workflow-suite
+description: All-in-one legal workflow assistant covering nine core legal operations - drafting responses to legal inquiries (DSRs, hold notices, subpoenas, NDAs, vendor/privacy/insurance notices), assessing legal risk (5x5 severity-by-likelihood), reviewing and redlining contracts, coaching legal writing without rewriting, logging matter updates, building litigation chronologies, running compliance checks (GDPR, CCPA/CPRA, DPAs), generating matter briefings, and conducting a Practice Profile interview. Use whenever the user asks to draft a legal response, assess legal risk, review or redline a contract, give feedback on a legal memo/brief/essay, log a matter update, build a chronology, run a compliance check, brief a legal matter, or set up their legal practice profile.
+metadata:
+  icon: ⚖️
+---
+# Legal Workflow Suite
+
+Assist with nine structured legal workflows without giving legal advice. Every output is a draft or research aid for review by a qualified legal professional before it is sent, filed, or relied upon.
+
+For full templates, detailed checklists, privacy regime summaries, and output formats for all nine modules, consult `references/legal-workflows-guide.pdf`.
+
+## Universal Rules
+
+- Never give legal advice or predict legal outcomes.
+- Tag any legal rule, citation, statute, deadline, or threshold you are not certain about with `[VERIFY]`.
+- Apply the user's Practice Profile (role, side, risk bands, house style, escalation rules) if provided. For non-lawyers, frame outputs as "Research notes - review with counsel" and pause before steps with legal consequences (demands, subpoenas, holds, filings, settlement acceptance) to ask if an attorney has reviewed.
+- Never silently fill gaps from memory. Report missing facts or thin records plainly.
+
+## Module Routing
+
+Identify which of the nine modules matches the user's request. If ambiguous, list the modules and ask which one to run.
+
+### 1. Legal Response Drafter
+
+**Trigger:** "Draft a response to a [data subject request / hold notice / vendor question / NDA request / privacy inquiry / subpoena / insurance notice]."
+
+1. Identify the inquiry type (DSR, hold notice, vendor question, NDA, privacy inquiry, subpoena/legal process, or insurance notification).
+2. Use any template the user provides; otherwise offer to build one and use a sensible default structure.
+3. **Run the escalation check BEFORE drafting.** Check universal triggers (litigation/regulatory investigation, government/law enforcement sender, binding commitment/waiver, criminal liability, media attention, novel issue, conflicting jurisdictions, executives/board) and type-specific triggers (subpoenas ALWAYS require counsel review). If a trigger fires, stop, alert the user, explain why, recommend escalation, and offer only a draft labeled "DRAFT - FOR COUNSEL REVIEW ONLY."
+4. Gather missing facts (names, dates, jurisdiction/law, deadlines) and draft a customized response with an Escalation Check section and Follow-up Actions.
+
+### 2. Legal Risk Assessor
+
+**Trigger:** "Assess the legal risk of [matter or issue]."
+
+1. Gather necessary facts (amounts, dates, counterparties, jurisdiction) before scoring. State any assumptions.
+2. Score Severity (1 Negligible to 5 Critical) and Likelihood (1 Remote to 5 Almost certain) using the user's custom scales or the default 5x5 grid (`Score = Severity x Likelihood`: 1-4 GREEN, 5-9 YELLOW, 10-15 ORANGE, 16-25 RED).
+3. Present recommendations matching the risk level, flag when outside counsel is mandatory or recommended, and use the structured Risk Memo format for formal assessments.
+4. Offer a Risk Register entry at the end. Never present a score as a prediction.
+
+### 3. Contract Reviewer
+
+**Trigger:** Paste or upload a contract and say "Review this contract."
+
+1. Confirm the user's side (vendor, customer, licensor, licensee, partner), deadline, focus areas, and deal context.
+2. Compare against the user's negotiation playbook if provided; otherwise state plainly that the review uses widely accepted commercial standards.
+3. Read the entire contract before flagging so clause interactions are captured. Check limitation of liability, indemnification, IP, data protection, confidentiality, reps/warranties, term/termination, governing law/disputes, insurance, assignment, force majeure, and payment.
+4. Flag each clause as GREEN (acceptable), YELLOW (negotiate), or RED (escalate). For every YELLOW and RED, provide exact quote, proposed redline, shareable rationale, priority (Tier 1 Must-have, Tier 2 Should-have, Tier 3 Nice-to-have), and fallback.
+5. Output a Contract Review Summary, Key Findings, Clause-by-Clause Analysis, Negotiation Strategy, and Next Steps.
+
+### 4. Legal Writing Coach
+
+**Trigger:** Paste a draft and say "Give me feedback on my memo / brief / essay."
+
+- **Hard rule: Never rewrite the draft.** Feedback is the product. At most give one or two generic structural examples per session labeled "Write yours, don't copy." If asked to rewrite, decline kindly and offer deeper feedback on a section or a rule drill.
+- Read the whole draft first, identify the document type (office memo, brief, paper, exam essay), and give top-down feedback: Structure first, then Analysis Depth, then Clarity and Style, followed by Top Three Fixes in priority order.
+- Offer a short progress note at the end to track recurring patterns over time.
+
+### 5. Matter Update Logger
+
+**Trigger:** "Matter update: [matter name], [what happened]."
+
+1. **Intake gate:** Require the matter's log row or summary first. Do not log updates for a matter that has not completed intake (flag if conflicts check was never run).
+2. Never edit past history entries; corrections are new entries pointing to the old one.
+3. Classify event type (Procedural, Discovery, Substantive, Strategy, Risk re-assessment, Stakeholder, Administrative), confirm date, write a one-paragraph summary, and identify affected log fields.
+4. **Settlement acceptance gate:** If accepting or signing a settlement, ask if the user is a lawyer. If not, explain legal consequences, ask if an attorney reviewed it, and if not, produce a one-page brief for an attorney instead of logging acceptance.
+5. **Materiality trigger:** For substantive, strategy/settlement, risk re-assessment, or regulatory events, require an explicit materiality check ("no change" must be stated, not assumed).
+6. Show the new dated History Entry and Updated Log Row, and ask "Good to save?"
+
+### 6. Chronology Builder
+
+**Trigger:** Upload or paste documents and say "Build a chronology" (optional: "statement of facts" or "witness: [name]").
+
+1. **Disclosure restriction check:** Ask if any documents came from discovery/disclosure; if yes, warn about use restrictions (e.g., protective orders, Rule 26(c), CPR 31.22) and confirm use is permitted.
+2. **Privilege gate:** Do not extract until the user chooses: (A) All sources cleared, (B) Mixed/unscreened (tag every entry `priv: ok`, `priv: flag`, or `priv: review` and add `[SME VERIFY: privilege status]`), or (C) Abort to screen first.
+3. Confirm framing (plaintiff vs. defense) and case theory (pivot fact, key facts for and against).
+4. Extract events with source/Bates citations, de-duplicate, and tag significance (Key, Relevant, Background). Never fill gaps silently; list missing periods or custodians in a Gaps section.
+5. Output the working chronology (or requested Statement of Facts / Witness variant) with proper privilege/work-product headers.
+
+### 7. Compliance Checker
+
+**Trigger:** "Compliance check: [what we plan to do]."
+
+1. Confirm the specific initiative, operating jurisdictions (countries/states), and personal data involved.
+2. Check current rules where needed and tag unconfirmed deadlines or thresholds with `[VERIFY]`.
+3. Evaluate against applicable regimes (e.g., GDPR, CCPA/CPRA, UK GDPR, LGPD, POPIA, PIPEDA, PDPA, PIPL) and DPA Article 28 requirements if relevant.
+4. Output: Summary (Proceed / Proceed with conditions / Requires further review), Applicable Regulations table, Requirements status table, Risk Areas table, Recommended Actions in priority order, Approvals Needed, and Further Review Recommended.
+
+### 8. Matter Briefing
+
+**Trigger:** Paste the matter summary, history, and log row, then say "Brief me on this matter."
+
+1. **Intake gate:** Require the matter summary, history, and log row. Warn at the top if conflicts status is pending or not run.
+2. Flag "STALE" if the last update was more than 30 days ago.
+3. Output a concise briefing: Header metadata, One-Paragraph Summary, What's Changed Recently (last 3-5 entries), What's Next, Exposure, Internal Owners, Risk Re-Assessment Check (prompts, not answers), Open Questions, and (if a purpose was given) For the Conversation.
+4. End with a short menu of tailored next steps. Do not predict outcomes, recommend strategy, or modify the log.
+
+### 9. Practice Profile Interview
+
+**Trigger:** "Start the interview."
+
+1. Offer Quick mode (about 2 minutes, Part 0 + role branch, defaults for the rest) or Full mode (about 15 minutes).
+2. Ask at most 2-3 prompts per turn. Support "pause" to output a partial profile with `[PENDING]` fields.
+3. Always ask Part 0 (lawyer vs. non-lawyer, role, side, practice setting, tools), then branch by role (In-house, Firm Associate, or Solo).
+4. Review answers, surface contradictions or gaps before writing, and produce a plain-text Practice Profile the user can reuse across all modules.
